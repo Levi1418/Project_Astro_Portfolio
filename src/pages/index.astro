@@ -1,17 +1,110 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TimelineItem from '../components/TimelineItem.astro';
 
+const name = "Sharier Ibna Amin";
+const role = "Software Implementation Engineer";
+const skills = ["Linux (RHEL/Ubuntu)", "Oracle DB", "Tomcat", "Nginx", "Docker", "Git / Azure DevOps", "CI/CD Pipelines", "Shell Scripting"];
+
+const experiences = [
+  {
+    role: "Associate Software Implementation Engineer",
+    company: "ERA-InfoTech Limited",
+    period: "Nov 2025 - Present",
+    description: "Manage system deployments, study system release updates, build target execution modules, and configure application stacks on Apache Tomcat."
+  },
+  {
+    role: "Executive, Software Deployment",
+    company: "Cultive8 Technologies",
+    period: "Aug 2024 - Oct 2025",
+    description: "Handled infrastructure setup tasks, platform validation strategies, and managed environment consistency checking workflows."
+  }
+];
+
+const projects = [
+  {
+    title: "Enterprise Application Deployment Automation",
+    description: "Architected automated implementation workflows, shifting slow legacy infrastructure deployments to swift containerized pipelines.",
+    tech: ["Docker", "Linux Shell", "CI/CD"]
+  },
+  {
+    title: "Oracle APEX Server Infrastructure Integration",
+    description: "Configured and deployed scalable Oracle APEX applications tailored to complex core banking system platforms.",
+    tech: ["Oracle DB", "Tomcat", "ORDS"]
+  }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={`${name} | Professional Portfolio`}>
+  
+  <!-- HOME SECTION -->
+  <section id="home">
+    <h1 style="font-size: 3rem; margin-bottom: 0.2rem;">{name}</h1>
+    <p style="color: var(--accent); font-size: 1.3rem; margin-top: 0; font-weight: 500;">{role}</p>
+    <p style="font-size: 1.15rem; max-width: 650px; color: var(--text-muted); margin-top: 1.5rem;">
+      Bridge builder between complex development logic and stable live production servers. Specializing in high-availability database engines, continuous environment assembly, and automated deployment paths.
+    </p>
+	
+	<a href="/resume.pdf" download class="resume-button">
+  📥 Download Full CV
+	</a>
+	
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="color: var(--text-muted);">
+      I am a technology specialist dedicated to turning system provisioning and manual implementation steps into automated, rock-solid infrastructure pipelines. My technical curiosity is highly aligned with server internals, container primitives, and optimizing critical platform performance logs.
+    </p>
+    <h3 style="font-size: 1.2rem; margin-top: 2rem; margin-bottom: 1rem;">Technical Core Focus</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+      {skills.map((skill) => (
+        <span style="background: var(--card-bg); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-family: monospace;">
+          {skill}
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience">
+    <h2>Professional Experience</h2>
+    <div style="margin-top: 2rem;">
+      {experiences.map((exp) => (
+        <TimelineItem {...exp} />
+      ))}
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <h2>Featured Builds</h2>
+    <div style="margin-top: 2rem;">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" style="padding-bottom: 4rem;">
+    <h2>Get In Touch</h2>
+    <p style="color: var(--text-muted); max-width: 600px; margin-bottom: 2rem;">
+      Whether you have an infrastructure challenge, want to discuss database architectures, or are looking to expand your integration deployment workflows—let's open a channel.
+    </p>
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+      <a href="mailto:your.email@example.com" style="background: var(--card-bg); border: 1px solid var(--border); padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 500;">
+        ✉️ Email Me
+      </a>
+      <a href="https://linkedin.com" target="_blank" style="background: var(--card-bg); border: 1px solid var(--border); padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 500;">
+        🔗 LinkedIn
+      </a>
+      <a href="https://github.com" target="_blank" style="background: var(--card-bg); border: 1px solid var(--border); padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 500;">
+        💻 GitHub
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

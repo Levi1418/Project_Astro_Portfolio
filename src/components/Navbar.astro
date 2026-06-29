@@ -1,0 +1,60 @@
+---
+const navLinks = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" }
+];
+---
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">Portfolio</a>
+    <div class="links">
+      {navLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 50;
+  }
+  .nav-container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-weight: 700;
+    color: #fff;
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+  }
+  .links a {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .links a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
